@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Reality</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            background: #0f0f0f;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            overflow: hidden;
+        }
+
+        /* HOME PAGE */
+        .home-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .home-content {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .game-title {
+            font-size: 64px;
+            font-weight: 900;
+            color: #e94560;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+        }
+
+        .game-subtitle {
+            font-size: 16px;
+            color: #a0a0a0;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .game-art {
+            font-size: 120px;
+            margin: 40px 0;
+            animation: pulse-art 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-art {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .game-description {
+            color: #fff;
+            font-size: 14px;
+            margin-bottom: 60px;
+            line-height: 1.6;
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .home-button {
+            padding: 16px 32px;
+            font-size: 16px;
+            font-weight: 700;
+            border: 2px solid #e94560;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-start {
+            background: #e94560;
+            color: #fff;
+        }
+
+        .btn-start:hover {
+            background: #c91e4e;
+            box-shadow: 0 0 20px rgba(233, 69, 96, 0.8);
+        }
+
+        .btn-continue {
+            background: transparent;
+            color: #e94560;
+        }
+
+        .btn-continue:hover {
+            background: #e94560;
+            color: #fff;
+            box-shadow: 0 0 20px rgba(233, 69, 96, 0.8);
+        }
+
+        .btn-continue.hidden {
+            display: none;
+        }
+
+        /* INSTRUCTIONS PAGE */
+        .instructions-container {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 40px 20px;
+            overflow-y: auto;
+        }
+
+        .instructions-content {
+            max-width: 600px;
+            width: 100%;
+            background: #0f3460;
+            border: 1px solid #e94560;
+            border-radius: 8px;
+            padding: 40px;
+        }
+
+        .instructions-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #e94560;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        .instruction-item {
+            color: #fff;
+            font-size: 14px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .instruction-item strong {
+            color: #e94560;
+            font-weight: 700;
+        }
+
+        .instruction-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #e94560;
+            color: #fff;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+
+        .instructions-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .instructions-buttons button {
+            flex: 1;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 2px solid #e94560;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-back {
+            background: transparent;
+            color: #e94560;
+        }
+
+        .btn-back:hover {
+            background: #e94560;
+            color: #fff;
+        }
+
+        .btn-begin {
+            background: #e94560;
+            color: #fff;
+        }
+
+        .btn-begin:hover {
+            background: #c91e4e;
+        }
+
+        /* LOGIN PAGE */
+        .login-container {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .login-card {
+            background: #0f3460;
+            border: 1px solid #e94560;
+            border-radius: 8px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h1 {
+            color: #fff;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            color: #a0a0a0;
+            font-size: 14px;
+        }
+
+        .captcha-instruction {
+            color: #fff;
+            font-size: 14px;
+            margin-bottom: 20px;
+            text-align: center;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .captcha-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .captcha-tile {
+            width: 100%;
+            padding-bottom: 100%;
+            position: relative;
+            background: #1a1a2e;
+            border: 2px solid #333;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .captcha-tile-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            transition: all 0.2s ease;
+        }
+
+        .captcha-tile:hover .captcha-tile-content {
+            border-color: #e94560;
+        }
+
+        .captcha-tile.selected .captcha-tile-content {
+            background: #e94560;
+            box-shadow: 0 0 12px rgba(233, 69, 96, 0.5);
+        }
+
+        .captcha-tile.glitch .captcha-tile-content {
+            animation: glitch-tile 0.3s infinite;
+        }
+
+        @keyframes glitch-tile {
+            0% { background: #1a1a2e; color: #fff; }
+            25% { background: #ff0000; color: #000; }
+            50% { background: #000; color: #0f0; }
+            75% { background: #ff0000; color: #fff; }
+            100% { background: #1a1a2e; color: #fff; }
+        }
+
+        .captcha-button {
+            width: 100%;
+            padding: 12px;
+            background: #e94560;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .captcha-button:hover:not(:disabled) {
+            background: #c91e4e;
+        }
+
+        .captcha-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* CHASE PHASE */
+        .chase-container {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 40px 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            max-width: 600px;
+            height: 60px;
+            background: #0f0f0f;
+            border: 2px solid #e94560;
+            border-radius: 30px;
+            margin: 0 auto 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .player-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 32px;
+            z-index: 11;
+            transition: left 0.1s linear;
+        }
+
+        .monster-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 32px;
+            color: #e94560;
+            text-shadow: 0 0 10px rgba(233, 69, 96, 0.8);
+            z-index: 11;
+            transition: left 0.1s linear;
+        }
+
+        .progress-label {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0a0a0;
+            font-size: 12px;
+            z-index: 5;
+        }
+
+        .chase-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            gap: 20px;
+        }
+
+        .chase-instruction {
+            color: #fff;
+            font-size: 16px;
+            text-align: center;
+            min-height: 40px;
+        }
+
+        .drifting-captcha {
+            animation: drift 6s ease-in-out infinite;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            25% { transform: translateX(40px) translateY(-30px); }
+            50% { transform: translateX(-50px) translateY(40px); }
+            75% { transform: translateX(30px) translateY(-20px); }
+        }
+
+        /* DOORS PHASE */
+        .doors-container {
+            display: none;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+            gap: 40px;
+        }
+
+        .doors-title {
+            color: #fff;
+            font-size: 32px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(233, 69, 96, 0.5);
+        }
+
+        .doors-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+            width: 100%;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+
+        .door-button {
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            border: 3px solid #e94560;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .door-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(233, 69, 96, 0.8);
+        }
+
+        /* GAME OVER */
+        .game-over-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 1000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .game-over-text {
+            color: #e94560;
+            font-size: 48px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 20px rgba(233, 69, 96, 0.8);
+            animation: glitch-flicker 0.2s infinite;
+        }
+
+        @keyframes glitch-flicker {
+            0%, 100% { color: #e94560; }
+            50% { color: #0f0; }
+        }
+
+        /* SUCCESS */
+        .success-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            z-index: 1000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .success-icon {
+            font-size: 80px;
+            animation: bounce 1s ease-in-out;
+        }
+
+        .success-text {
+            color: #fff;
+            font-size: 36px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* FINAL GLITCH */
+        .final-glitch-screen {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 2000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: screen-flash 0.1s infinite;
+        }
+
+        @keyframes screen-flash {
+            0%, 100% { background: #000; }
+            50% { background: #ff0000; }
+        }
+
+        .glitch-overlay-text {
+            position: absolute;
+            font-size: 48px;
+            font-weight: 900;
+            color: #ff0000;
+            text-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
+            z-index: 2001;
+            text-align: center;
+            max-width: 80vw;
+            line-height: 1.2;
+            pointer-events: none;
+        }
+
+        .final-glitch-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            max-width: 500px;
+            width: 90%;
+            z-index: 1999;
+        }
+
+        .glitch-square {
+            width: 100%;
+            padding-bottom: 100%;
+            position: relative;
+            background: #000;
+            border: 2px solid #333;
+            border-radius: 4px;
+            animation: glitch-square-pulse 0.2s infinite;
+        }
+
+        @keyframes glitch-square-pulse {
+            0%, 100% { background: #000; box-shadow: 0 0 10px rgba(255, 0, 0, 0.3); }
+            50% { background: #1a0000; box-shadow: 0 0 20px rgba(255, 0, 0, 0.6); }
+        }
+    </style>
+</head>
+<body>
+    <!-- HOME PAGE -->
+    <div class="home-container" id="homeContainer">
+        <div class="home-content">
+            <h1 class="game-title">Verify Reality</h1>
+            <p class="game-subtitle">The interface that never lets you go</p>
+            <div class="game-art">👁️</div>
+            <p class="game-description">
+                A single security verification stands between you and freedom. But nothing is as it seems. Complete the CAPTCHAs. Survive the chase. Choose your ending.
+            </p>
+            <div class="button-group">
+                <button class="home-button btn-start" id="startBtn">Start New Game</button>
+                <button class="home-button btn-continue hidden" id="continueBtn">Continue Game</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- INSTRUCTIONS PAGE -->
+    <div class="instructions-container" id="instructionsContainer">
+        <div class="instructions-content">
+            <h2 class="instructions-title">How to Play</h2>
+            
+            <div class="instruction-item">
+                <span class="instruction-number">1</span>
+                <strong>Complete the CAPTCHAs:</strong> You'll see three security verification screens. Select the correct images based on the prompt. Each one gets stranger...
+            </div>
+
+            <div class="instruction-item">
+                <span class="instruction-number">2</span>
+                <strong>The Chase:</strong> After the third CAPTCHA, a monster closes in. Keep solving CAPTCHAs to push it back. The grid will drift away from your cursor—precision is key.
+            </div>
+
+            <div class="instruction-item">
+                <span class="instruction-number">3</span>
+                <strong>Survive 30 Seconds:</strong> If you can complete CAPTCHAs fast enough for 30 seconds without getting caught, you'll reach the final choice.
+            </div>
+
+            <div class="instruction-item">
+                <span class="instruction-number">4</span>
+                <strong>Choose Your Door:</strong> Three doors await. Each leads to a different ending. Choose wisely.
+            </div>
+
+            <div class="instruction-item">
+                <strong>⚠️ Warning:</strong> Door 3 has a twist. Once chosen, there's no going back.
+            </div>
+
+            <div class="instructions-buttons">
+                <button class="instructions-buttons btn-back" id="backBtn">Back</button>
+                <button class="instructions-buttons btn-begin" id="beginBtn">Begin Game</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>Security Verification</h1>
+                <p>Complete the verification to continue</p>
+            </div>
+            <div class="captcha-instruction" id="captchaInstruction">Select all squares with a traffic light</div>
+            <div class="captcha-grid" id="captchaGrid"></div>
+            <button class="captcha-button" id="submitButton" disabled>Verify</button>
+        </div>
+    </div>
+
+    <!-- CHASE PAGE -->
+    <div class="chase-container" id="chaseContainer">
+        <div class="progress-bar-container">
+            <div class="player-icon">🏃</div>
+            <div class="monster-icon">👹</div>
+            <div class="progress-label" id="progressLabel">Survive 30s</div>
+        </div>
+        <div class="chase-content">
+            <div class="chase-instruction">Complete the verification to escape</div>
+            <div class="captcha-grid drifting-captcha" id="chaseCaptchaGrid"></div>
+        </div>
+    </div>
+
+    <!-- DOORS PAGE -->
+    <div class="doors-container" id="doorsContainer">
+        <div class="doors-title">Choose Your Fate</div>
+        <div class="doors-grid">
+            <button class="door-button" id="door1">Door 1</button>
+            <button class="door-button" id="door2">Door 2</button>
+            <button class="door-button" id="door3">Door 3</button>
+        </div>
+    </div>
+
+    <!-- GAME OVER -->
+    <div class="game-over-screen" id="gameOverScreen">
+        <div class="game-over-text">CAUGHT</div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-screen" id="successScreen">
+        <div class="success-icon">✓</div>
+        <div class="success-text">Welcome Back to Reality</div>
+    </div>
+
+    <!-- FINAL GLITCH -->
+    <div class="final-glitch-screen" id="finalGlitchScreen">
+        <div class="final-glitch-grid" id="finalGlitchGrid"></div>
+        <div class="glitch-overlay-text" id="glitchOverlayText"></div>
+    </div>
+
+    <script>
+        let playerTown = "your neighborhood";
+        let gameState = {
+            phase: 1,
+            captchaCount: 0,
+            selectedTiles: [],
+            correctAnswer: [],
+            chaseStartTime: null,
+            monsterPosition: 0,
+            playerPosition: 0,
+            chaseActive: false,
+            gameEnded: false,
+            gameStarted: false
+        };
+
+        const CAPTCHA_PROMPTS = [
+            { text: "Select all squares with a traffic light", type: "traffic" },
+            { text: "Select all squares with a tree", type: "tree" },
+            { text: "Select all squares where it is hiding", type: "hidden", isUnsettling: true }
+        ];
+
+        const ICON_SETS = {
+            traffic: { icons: ["🚦", "🌳", "🌲", "🏠", "🚗", "⛅", "🛑", "📦", "🎨"], correct: [0] },
+            tree: { icons: ["🚦", "🌳", "🌲", "🏠", "🚗", "⛅", "🛑", "📦", "🎨"], correct: [1, 2] },
+            hidden: { icons: ["📦", "📦", "📦", "📦", "📦", "📦", "📦", "📦", "📦"], correct: [4] }
+        };
+
+        // SAVE/LOAD GAME
+        function saveGameState() {
+            localStorage.setItem('gameState', JSON.stringify(gameState));
+        }
+
+        function loadGameState() {
+            const saved = localStorage.getItem('gameState');
+            if (saved) {
+                gameState = JSON.parse(saved);
+                return true;
+            }
+            return false;
+        }
+
+        function clearGameState() {
+            localStorage.removeItem('gameState');
+        }
+
+        // HOME PAGE
+        function showHome() {
+            document.getElementById('homeContainer').style.display = 'flex';
+            document.getElementById('instructionsContainer').style.display = 'none';
+            document.getElementById('loginContainer').style.display = 'none';
+            document.getElementById('chaseContainer').style.display = 'none';
+            document.getElementById('doorsContainer').style.display = 'none';
+            
+            const continueBtn = document.getElementById('continueBtn');
+            continueBtn.classList.toggle('hidden', !loadGameState());
+        }
+
+        function showInstructions() {
+            document.getElementById('homeContainer').style.display = 'none';
+            document.getElementById('instructionsContainer').style.display = 'flex';
+        }
+
+        // INITIALIZE
+        async function initializePlayerTown() {
+            try {
+                const response = await fetch('https://ip-api.com/json/?fields=city');
+                const data = await response.json();
+                if (data && data.city) playerTown = data.city;
+            } catch (e) {}
+        }
+
+        function startNewGame() {
+            clearGameState();
+            gameState = {
+                phase: 1,
+                captchaCount: 0,
+                selectedTiles: [],
+                correctAnswer: [],
+                chaseStartTime: null,
+                monsterPosition: 0,
+                playerPosition: 0,
+                chaseActive: false,
+                gameEnded: false,
+                gameStarted: true
+            };
+            startGame();
+        }
+
+        function continueGame() {
+            if (loadGameState()) {
+                if (gameState.phase === 1) {
+                    showLoginPage();
+                } else if (gameState.phase === 2) {
+                    showChasePage();
+                } else if (gameState.phase === 3) {
+                    showDoorsPage();
+                }
+            }
+        }
+
+        function showLoginPage() {
+            document.getElementById('homeContainer').style.display = 'none';
+            document.getElementById('instructionsContainer').style.display = 'none';
+            document.getElementById('loginContainer').style.display = 'flex';
+            generateCaptcha(gameState.captchaCount);
+        }
+
+        function startGame() {
+            showLoginPage();
+        }
+
+        // CAPTCHA
+        function generateCaptcha(promptIndex) {
+            const prompt = CAPTCHA_PROMPTS[promptIndex];
+            const iconSet = ICON_SETS[prompt.type];
+            
+            document.getElementById("captchaInstruction").textContent = prompt.text;
+            const grid = document.getElementById("captchaGrid");
+            grid.innerHTML = "";
+            gameState.selectedTiles = [];
+            gameState.correctAnswer = [...iconSet.correct];
+
+            for (let i = 0; i < 9; i++) {
+                const tile = document.createElement("div");
+                tile.className = "captcha-tile";
+                if (prompt.isUnsettling) tile.classList.add("glitch");
+                
+                const content = document.createElement("div");
+                content.className = "captcha-tile-content";
+                content.textContent = iconSet.icons[i];
+                
+                tile.appendChild(content);
+                tile.dataset.index = i;
+                tile.addEventListener("click", () => toggleTile(i, tile));
+                grid.appendChild(tile);
+            }
+
+            updateSubmitButton();
+        }
+
+        function toggleTile(index, tile) {
+            if (gameState.selectedTiles.includes(index)) {
+                gameState.selectedTiles = gameState.selectedTiles.filter(i => i !== index);
+                tile.classList.remove("selected");
+            } else {
+                gameState.selectedTiles.push(index);
+                tile.classList.add("selected");
+            }
+            updateSubmitButton();
+        }
+
+        function updateSubmitButton() {
+            const button = document.getElementById("submitButton");
+            button.disabled = !validateCaptcha();
+        }
+
+        function validateCaptcha() {
+            const selectedSorted = gameState.selectedTiles.slice().sort((a, b) => a - b);
+            const correctSorted = gameState.correctAnswer.slice().sort((a, b) => a - b);
+            if (selectedSorted.length !== correctSorted.length) return false;
+            return selectedSorted.every((val, idx) => val === correctSorted[idx]);
+        }
+
+        document.getElementById("submitButton").addEventListener("click", () => {
+            if (validateCaptcha()) {
+                gameState.captchaCount++;
+                if (gameState.captchaCount < 3) {
+                    generateCaptcha(gameState.captchaCount);
+                } else {
+                    transitionToChase();
+                }
+                saveGameState();
+            }
+        });
+
+        function transitionToChase() {
+            gameState.phase = 2;
+            showChasePage();
+        }
+
+        function showChasePage() {
+            document.getElementById('loginContainer').style.display = 'none';
+            document.getElementById('chaseContainer').style.display = 'flex';
+            generateChaseCaptcha();
+            startChaseSequence();
+        }
+
+        function generateChaseCaptcha() {
+            const iconSet = ICON_SETS.traffic;
+            const grid = document.getElementById("chaseCaptchaGrid");
+            grid.innerHTML = "";
+            gameState.selectedTiles = [];
+            gameState.correctAnswer = [...iconSet.correct];
+
+            for (let i = 0; i < 9; i++) {
+                const tile = document.createElement("div");
+                tile.className = "captcha-tile";
+                
+                const content = document.createElement("div");
+                content.className = "captcha-tile-content";
+                content.textContent = iconSet.icons[i];
+                
+                tile.appendChild(content);
+                tile.dataset.index = i;
+                tile.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    handleChaseTileClick(i, tile);
+                });
+                grid.appendChild(tile);
+            }
+        }
+
+        function handleChaseTileClick(index, tile) {
+            if (gameState.selectedTiles.includes(index)) {
+                gameState.selectedTiles = gameState.selectedTiles.filter(i => i !== index);
+                tile.classList.remove("selected");
+            } else {
+                gameState.selectedTiles.push(index);
+                tile.classList.add("selected");
+            }
+
+            if (validateCaptcha()) {
+                gameState.monsterPosition = Math.max(0, gameState.monsterPosition - 15);
+                updateProgressBar();
+                generateChaseCaptcha();
+            }
+        }
+
+        function startChaseSequence() {
+            gameState.chaseActive = true;
+            gameState.chaseStartTime = Date.now();
+
+            const chaseInterval = setInterval(() => {
+                if (!gameState.chaseActive) {
+                    clearInterval(chaseInterval);
+                    return;
+                }
+
+                const elapsedSeconds = (Date.now() - gameState.chaseStartTime) / 1000;
+                gameState.playerPosition = Math.min(100, elapsedSeconds * 2);
+                gameState.monsterPosition = Math.min(100, elapsedSeconds * 3.5);
+
+                updateProgressBar();
+
+                if (gameState.monsterPosition >= 100) {
+                    endChaseWithGameOver();
+                    clearInterval(chaseInterval);
+                }
+
+                if (elapsedSeconds >= 30) {
+                    endChaseWithVictory();
+                    clearInterval(chaseInterval);
+                }
+
+                const remainingSeconds = Math.max(0, 30 - Math.floor(elapsedSeconds));
+                document.getElementById("progressLabel").textContent = `${remainingSeconds}s left`;
+            }, 50);
+
+            applyMouseDrift();
+        }
+
+        function updateProgressBar() {
+            const barWidth = document.querySelector(".progress-bar-container").offsetWidth - 40;
+            const playerIcon = document.querySelector(".player-icon");
+            playerIcon.style.left = (20 + (gameState.playerPosition / 100) * barWidth) + "px";
+            const monsterIcon = document.querySelector(".monster-icon");
+            monsterIcon.style.left = (20 + (gameState.monsterPosition / 100) * barWidth) + "px";
+        }
+
+        function applyMouseDrift() {
+            const captchaGrid = document.getElementById("chaseCaptchaGrid");
+            document.addEventListener("mousemove", (e) => {
+                if (!gameState.chaseActive) return;
+                const rect = captchaGrid.getBoundingClientRect();
+                const gridCenterX = rect.left + rect.width / 2;
+                const gridCenterY = rect.top + rect.height / 2;
+                const diffX = gridCenterX - e.clientX;
+                const diffY = gridCenterY - e.clientY;
+                const distance = Math.sqrt(diffX * diffX + diffY * diffY);
+                const angle = Math.atan2(diffY, diffX);
+                const pushDistance = Math.max(0, Math.min(150, 300 - distance));
+                const pushX = Math.cos(angle) * pushDistance;
+                const pushY = Math.sin(angle) * pushDistance;
+                captchaGrid.style.transform = `translate(${pushX}px, ${pushY}px) scale(${0.95 + pushDistance / 500})`;
+            });
+        }
+
+        function endChaseWithGameOver() {
+            gameState.chaseActive = false;
+            document.getElementById("chaseContainer").style.display = "none";
+            document.getElementById("gameOverScreen").style.display = "flex";
+            clearGameState();
+        }
+
+        function endChaseWithVictory() {
+            gameState.chaseActive = false;
+            gameState.phase = 3;
+            saveGameState();
+            document.getElementById("chaseContainer").style.display = "none";
+            showDoorsPage();
+        }
+
+        function showDoorsPage() {
+            document.getElementById("doorsContainer").style.display = "flex";
+        }
+
+        document.getElementById("door1").addEventListener("click", () => {
+            clearGameState();
+            location.reload();
+        });
+
+        document.getElementById("door2").addEventListener("click", () => {
+            document.getElementById("doorsContainer").style.display = "none";
+            document.getElementById("successScreen").style.display = "flex";
+            clearGameState();
+        });
+
+        document.getElementById("door3").addEventListener("click", () => {
+            triggerFinalGlitch();
+        });
+
+        function triggerFinalGlitch() {
+            document.getElementById("doorsContainer").style.display = "none";
+            document.getElementById("finalGlitchScreen").style.display = "flex";
+            
+            const glitchGrid = document.getElementById("finalGlitchGrid");
+            glitchGrid.innerHTML = "";
+            for (let i = 0; i < 9; i++) {
+                glitchGrid.appendChild(document.createElement("div")).className = "glitch-square";
+            }
+
+            const overlayText = document.getElementById("glitchOverlayText");
+            overlayText.innerHTML = `Select all squares containing a<br>safe escape route out of<br><strong>${playerTown}</strong>`;
+
+            setTimeout(lockdownScreen, 3000);
+        }
+
+        function lockdownScreen() {
+            document.getElementById("finalGlitchGrid").style.display = "none";
+            document.getElementById("glitchOverlayText").innerHTML = `Nowhere in ${playerTown} is safe.`;
+            document.getElementById("glitchOverlayText").style.animation = "none";
+            document.getElementById("glitchOverlayText").style.fontSize = "56px";
+            playBassDrone();
+            document.addEventListener("click", (e) => e.preventDefault(), true);
+            clearGameState();
+        }
+
+        function playBassDrone() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.frequency.value = 40;
+                osc.type = "sine";
+                gain.gain.setValueAtTime(0.3, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 2);
+                osc.start(ctx.currentTime);
+                osc.stop(ctx.currentTime + 2);
+            } catch (e) {}
+        }
+
+        // BUTTONS
+        document.getElementById('startBtn').addEventListener('click', showInstructions);
+        document.getElementById('continueBtn').addEventListener('click', continueGame);
+        document.getElementById('backBtn').addEventListener('click', showHome);
+        document.getElementById('beginBtn').addEventListener('click', startNewGame);
+
+        // INIT
+        window.addEventListener("load", async () => {
+            await initializePlayerTown();
+            showHome();
+        });
+    </script>
+</body>
+</html>
